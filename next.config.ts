@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   serverExternalPackages: ["pngjs", "pg"],
   outputFileTracingIncludes: {
+    "/": ["./releases/**/*"],
     "/download": ["./releases/**/*"],
     "/api/desktop/version": ["./releases/**/*"],
     "/api/download/windows": ["./releases/**/*"],

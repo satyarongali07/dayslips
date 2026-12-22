@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+data
+.env.local
+.env.*.local
+desktop-app
+thermal-kit
+docs
+*.log
+tsconfig.tsbuildinfo

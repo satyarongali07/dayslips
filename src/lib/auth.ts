@@ -76,6 +76,7 @@ export async function createSessionCookie(userId: string): Promise<void> {
   store.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
+    secure: Boolean(process.env.VERCEL),
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
   });
