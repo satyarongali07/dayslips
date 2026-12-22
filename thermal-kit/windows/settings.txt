@@ -1,0 +1,13 @@
+# Morning note printer settings. Edit and save; the printer reads this every minute.
+
+# Earliest time a dated slip prints (24-hour). If the Mac is asleep then,
+# the slip prints as soon as the Mac wakes.
+print_at = 07:00
+
+# Darkness, from 1 (light) to 10 (darkest). 8 suits most printers.
+# Raise it if slips look faint; lower it if they smudge or curl.
+darkness = 8
+
+# Print a tiny blank strip first. Some printers apply the darkness one print late;
+# this fixes faint first prints. Set to no to save paper.
+primer = yes

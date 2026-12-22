@@ -32,10 +32,18 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
 
+# local database & session secret
+/data
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# desktop build intermediates
+desktop-app/dist/
+desktop-app/dayslip.ico

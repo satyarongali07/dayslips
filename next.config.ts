@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  serverExternalPackages: ["pngjs", "pg"],
+  outputFileTracingIncludes: {
+    "/download": ["./releases/**/*"],
+    "/api/desktop/version": ["./releases/**/*"],
+    "/api/download/windows": ["./releases/**/*"],
+    "/api/desktop/receipt": ["./public/fonts/**/*"],
+    "/api/receipt/render": ["./public/fonts/**/*"],
+    "/w/[token]": ["./public/fonts/**/*"],
+    "/api/widget-script/[token]": ["./desktop-widget/DayslipWidget.ps1"],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +18,18 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
   },
 };
 
